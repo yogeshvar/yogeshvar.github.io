@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lockshelf — your secrets, encrypted on your own machine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A free, open-source menu bar app and command for API keys, passwords and .env files. Encrypted on your machine and synced through your own private git repo." />
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      margin-top: 2rem;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 1rem;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    code {
+      background: #f4f4f4;
+      padding: 0.1rem 0.3rem;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+    }
+    ul, ol {
+      padding-left: 1.2rem;
+    }
+    img {
+      max-width: 100%;
+    }
+    a {
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+
+  <p><a href="index.html">← back to the blog</a></p>
+
+  <h1>Lockshelf</h1>
+
+  <p>
+    I was about to reset my Mac and realised my API keys and <code>.env</code> files were
+    scattered everywhere. So I built <a href="https://github.com/yogeshvar/lockshelf">Lockshelf</a>:
+    one place for them, encrypted on my own machine, that works on both my Mac and Linux.
+  </p>
+
+  <p>No account, no server, no subscription. It's free and open source.</p>
+
+  <p><img src="assets/images/lockshelf.png" width="320" alt="The Lockshelf menu bar window, with a search box and three saved secrets" /></p>
+
+  <h2>Install</h2>
+
+  <p>On a Mac (macOS 14 or later), you get the menu bar app and the <code>lockshelf</code> command:</p>
+
+  <pre><code>brew install --cask yogeshvar/tap/lockshelf</code></pre>
+
+  <p>
+    It isn't notarized by Apple, so macOS blocks the first launch. Open it once, then click
+    <strong>Open Anyway</strong> in System Settings → Privacy &amp; Security.
+  </p>
+
+  <p>On Linux, you get the command:</p>
+
+  <pre><code>brew install yogeshvar/tap/lockshelf-cli gh</code></pre>
+
+  <p>No Homebrew on Linux? The <a href="https://github.com/yogeshvar/lockshelf#install">README</a> has another way.</p>
+
+  <h2>Set up</h2>
+
+  <pre><code>gh auth login &amp;&amp; gh auth setup-git
+lockshelf init                         first machine
+lockshelf join you/lockshelf-store     every other machine</code></pre>
+
+  <p>
+    Setup gives you a recovery passphrase. <strong>Save it in a password manager.</strong>
+    It's the only way in on a new machine, and nobody can reset it.
+  </p>
+
+  <h2>Usage</h2>
+
+  <pre><code>lockshelf add OPENAI_API_KEY               save a secret
+lockshelf copy OPENAI_API_KEY              copy it to the clipboard
+lockshelf run OPENAI_API_KEY -- npm start  run a command with it loaded
+lockshelf file ~/project/.env              save a file
+lockshelf restore                          put saved files back
+lockshelf ls                               list what's saved</code></pre>
+
+  <h2>How it works</h2>
+
+  <ul>
+    <li>Everything is encrypted with <a href="https://age-encryption.org">age</a> before it leaves your machine.</li>
+    <li>On a Mac, reading a secret needs Touch ID or your login password. On Linux, it needs a passphrase.</li>
+    <li>Your machines sync through a private git repo that you own. It only ever holds encrypted files.</li>
+  </ul>
+
+  <h2>Limits</h2>
+
+  <ul>
+    <li>The names of secrets and files aren't encrypted, only what's inside them.</li>
+    <li>Nobody has audited it. It's a small wrapper around age, and the code is short enough to read.</li>
+  </ul>
+
+  <p>
+    <a href="https://github.com/yogeshvar/lockshelf">Source on GitHub</a> ·
+    <a href="https://github.com/yogeshvar/lockshelf/blob/main/LICENSE">MIT License</a>
+  </p>
+
+  <p><a href="index.html">← back to the blog</a></p>
+
+</body>
+</html>
