@@ -17,4 +17,4 @@ These days I work in the terminal a lot, with agents and other AI tools. So Pull
 Built with Claude Code and a few subagents. Bugs along the way: the pull went the wrong way with natural scrolling, dropping a file crashed the app, and collapsing a pane left a gap. 406 tests cover the TypeScript code.
 
 ## Try it
-`brew install --cask yogeshvar/pullshelf/pullshelf`. Not notarized, Apple Silicon only, macOS 13+. Code: https://github.com/yogeshvar/pullshelf
+`brew install --cask yogeshvar/tap/pullshelf`. Not notarized, Apple Silicon only, macOS 13+. Code: https://github.com/yogeshvar/pullshelf
