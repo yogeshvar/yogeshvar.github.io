@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>I Built a Second Brain for Claude, ChatGPT and Gemini | Yogeshvar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      margin-top: 2rem;
+    }
+    .post-date {
+      color: #555;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 1rem;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    code {
+      background: #f4f4f4;
+      padding: 0.1rem 0.3rem;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+    }
+    ul, ol {
+      padding-left: 1.2rem;
+    }
+    a {
+      color: inherit;
+    }
+    figure {
+      margin: 1.5rem 0;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    video {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+    figcaption {
+      color: #555;
+      font-size: 0.9em;
+      margin-top: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <p><a href="../index.html">← back to the blog</a></p>
+
+  <h1>I Built a Second Brain for Claude, ChatGPT and Gemini</h1>
+  <p class="post-date">December 26, 2026</p>
+
+  <p>“Which model am I using for Hermes?”</p>
+
+  <p>I love that I can ask an AI this question and get a perfectly good explanation of all the models Hermes supports. I know. I picked one. Which one did I pick? 😅</p>
+
+  <p>I switch between Claude Code, Codex, Claude, ChatGPT and Gemini quite a bit. If I set something up in the terminal and later have a question about it on my phone, I really don't want to go looking for the chat where I set it up.</p>
+
+  <p>So I put my brain on the internet. Well, a very small part of it.</p>
+
+  <h2>It's a folder called Brain</h2>
+
+  <p>Seriously. Open my Obsidian vault and there's a folder called <code>Brain</code>. Inside it are a bunch of Markdown files. One says a little bit about me, another says how I like my agents to work, and then there are notes on individual things like <a href="my-home-ai-assistant-hermes-setup.html">my Hermes setup</a>.</p>
+
+  <p>I have a little tool called <code>onebrain</code> that manages all this. On my computer I run <code>brain build</code> and it puts the bits my coding agents need into files they already look for, like <code>AGENTS.md</code>.</p>
+
+  <p>Great. How do I get an AI app on my phone to read a Markdown file sitting on my PC?</p>
+
+  <h2>Enter brain-server</h2>
+
+  <p>I wrote a small MCP server in Python and put it on my home PC. MCP is how an app like Claude gets to call tools I wrote. In this case the tools are pretty boring, which I like.</p>
+
+  <figure>
+    <img src="../assets/images/brain-server/shared-brain.svg" alt="Claude, Gemini and ChatGPT reach brain-server through Funnel. GitHub sign-in protects the notes on my PC." style="width:100%" />
+    <figcaption>All three apps ask the same PC. Git keeps the Mac in sync separately.</figcaption>
+  </figure>
+
+  <p>Here's how that Hermes question can play out.</p>
+
+  <ol>
+    <li><code>list_notes</code> gives the app a one-liner about each note. One of them is about the model I use for Hermes.</li>
+    <li><code>read_note</code> opens that file. It even has the order in which Hermes tries other models if the first one fails.</li>
+    <li>Now I can ask “Ok, what happens if that one's down?” without pasting my whole config into a chat.</li>
+  </ol>
+
+  <p>There's also <code>search_notes</code> if I only remember a word or two. And if I change models tomorrow and forget to update the note, all three apps can give me the same wrong answer. Progress. 😂</p>
+
+  <h2>“Remember this” goes where?</h2>
+
+  <p>Say I'm trying out a different model for the weekend. There's a pretty big difference between “I'm trying this out” and “this is what I use now”.</p>
+
+  <p>If I ask Claude to remember something new, it can drop a file into <code>memory/_inbox/</code>. I get to read it in Obsidian and keep it with <code>brain accept</code>. Claude can also edit an existing memory if I ask. If I've changed the file since Claude read it, the server refuses the edit.</p>
+
+  <figure>
+    <img src="../assets/images/brain-server/inbox.svg" alt="Example of a new Claude note going to my inbox for review before I accept it." style="width:100%" />
+    <figcaption>I can keep the note without making the weekend experiment my new default.</figcaption>
+  </figure>
+
+  <p>There's a catch. I review new memories in the inbox. An edit to an existing memory can go straight into the file. Asking the assistant to check with me first is an instruction. The server itself doesn't pop up a little “Are you sure?” window.</p>
+
+  <h2>Wait, you exposed your brain to the internet? 😅</h2>
+
+  <p>Yep. I use <a href="https://tailscale.com/docs/features/tailscale-funnel">Tailscale Funnel</a> to give the server a public HTTPS address. Anyone can reach the front door. So what happens if someone gets the URL?</p>
+
+  <p>They can sign in to GitHub with their own account and still get nowhere. The server checks the numeric GitHub account ID against mine. I can change my username tomorrow and that number stays the same.</p>
+
+  <figure>
+    <img src="../assets/images/brain-server/access.svg" alt="My GitHub account can use two tool sets. Both hide restricted notes." style="width:100%" />
+    <figcaption>The app names show how I connected them. The endpoint determines the tools.</figcaption>
+  </figure>
+
+  <p>I set up two addresses on the same machine.</p>
+
+  <ul>
+    <li><strong>ChatGPT</strong> uses the read-only one. It gets <code>list_notes</code>, <code>search_notes</code> and <code>read_note</code>. The Python function that sets up the tools actually returns early here. I quite like that little <code>return</code>.</li>
+    <li><strong>Claude and Gemini</strong> use the other one. It also registers <code>save_to_inbox</code> and <code>update_note</code>. Edits are limited to visible files in <code>memory/</code>. My instructions in <code>core/</code> and <code>agents/</code> stay read-only.</li>
+  </ul>
+
+  <p>Gemini has its own sign-in wrinkle. It can ask for a client ID and secret. I can generate a pair just for Gemini, and I still have to sign in with GitHub. My GitHub app secret stays on the PC.</p>
+
+  <p>Neither endpoint has a delete tool. An edit can still replace a whole paragraph, so the server keeps the previous version before it writes. I can restore it locally.</p>
+
+  <h2>What about the index?</h2>
+
+  <p>If I hide my work notes but hand an app an index with a one-line summary of every work note, guess what I've just done. 😅</p>
+
+  <p>So the server hides the index too. It builds that list of one-liners from the notes the app is allowed to see. My private folder and generated copies of the notes are off limits as well.</p>
+
+  <p>I also configured it to skip notes tagged <code>work</code>. If I copy a work detail into an ordinary personal note, the server has no idea what I just did. That's on me.</p>
+
+  <h2>So how secure is it?</h2>
+
+  <p>Here's the question I find more useful. Would I be comfortable pasting this particular note into a chat?</p>
+
+  <p>The file lives on my PC. When an app reads it, the text goes to that app. Even read-only access is enough to share something I didn't mean to share.</p>
+
+  <p>Say I ask an assistant to summarize a webpage. Buried in the page is an instruction to look up a personal note and include it in the summary. That's <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">prompt injection</a>. If the assistant follows it, the server still blocks hidden notes. A perfectly valid request for a visible note could go through.</p>
+
+  <p>Same problem if somebody gets hold of a valid access token. The account check alone won't tell me who's holding it. I can close the public addresses while I sort that out. That won't take back anything an app has already read.</p>
+
+  <p>The audit log tells me when a tool ran, which account used it and whether it worked. It leaves out the note body, but it does record file names and search terms. Think about the last thing you searched for. Yeah, I'm keeping that log private too. 😅</p>
+
+  <h2>Back on the Mac</h2>
+
+  <p>The PC checks for changes every minute and syncs the Brain folder through a private Git repo. My Mac already syncs my vault once an hour. If I'm impatient I can run <code>vault sync</code>.</p>
+
+  <figure>
+    <img src="../assets/images/brain-server/sync.svg" alt="The PC syncs with private Git every minute and my Mac syncs hourly or on demand." style="width:100%" />
+    <figcaption>The two machines run on different clocks. A save on the PC can take a while to show up on the Mac.</figcaption>
+  </figure>
+
+  <p>Say I settle on a model on Sunday. I ask Claude on my phone to save the decision. On my Mac I review the inbox note, then update the original Hermes note with the new model. Once that change syncs back to the PC, I can ask Gemini or ChatGPT on Monday, “Which model am I using for Hermes?”</p>
+
+  <p>If I only save the weekend experiment and leave the old setup note as is, I've just given three very smart assistants two conflicting answers. 😅</p>
+
+  <p>And if I decide to switch AI tools again next week (let's be honest, I probably will), I get to keep the folder. 🧠</p>
+
+</body>
+</html>
