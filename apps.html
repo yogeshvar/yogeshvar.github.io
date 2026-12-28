@@ -48,6 +48,15 @@
       background: none;
       padding: 0;
     }
+    ul.apps img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0.6rem 0 0.5rem;
+    }
+    ul.apps img.phone {
+      width: min(280px, 100%);
+    }
   </style>
 </head>
 <body>
@@ -62,6 +71,7 @@
     <li>
       <a href="https://pullshelf.vercel.app">Pullshelf</a>
       <span class="app-meta">macOS · free and open source</span>
+      <img src="assets/images/apps/pullshelf.png" alt="Pullshelf open across the top of the screen, with Terminal, Clipboard, Files and Notes panes" />
       <p>A pull-down shelf for the Mac: a terminal, clipboard history, files and notes, one two-finger pull away.</p>
       <p>
         <a href="https://pullshelf.vercel.app">Site</a> ·
@@ -72,6 +82,7 @@
     <li>
       <a href="https://maxnits.vercel.app">MaxNits</a>
       <span class="app-meta">macOS · free and open source</span>
+      <img src="assets/images/apps/maxnits.png" alt="The MaxNits menu bar menu, with Boost Brightness, a level slider at 100 percent, and Battery Guard" />
       <p>A menu bar app that unlocks full XDR brightness on a MacBook Pro, with Battery Guard and a <code>maxnits</code> command.</p>
       <p>
         <a href="https://maxnits.vercel.app">Site</a> ·
@@ -82,6 +93,7 @@
     <li>
       <a href="lockshelf.html">Lockshelf</a>
       <span class="app-meta">macOS and Linux · free and open source</span>
+      <img src="assets/images/apps/lockshelf.png" alt="The Lockshelf menu bar window, with a search box and three saved secrets" />
       <p>A menu bar app and command for API keys, passwords and <code>.env</code> files. Encrypted on your machine and synced through your own private git repo.</p>
       <p>
         <a href="lockshelf.html">Site</a> ·
@@ -92,6 +104,7 @@
     <li>
       <a href="https://locker-mac.vercel.app">Locker</a>
       <span class="app-meta">macOS · free and open source</span>
+      <img src="assets/images/apps/locker.png" alt="Notes covered by Locker, asking for Touch ID to unlock" />
       <p>A menu bar utility that puts selected Mac apps behind Touch ID, Apple Watch or a Locker password.</p>
       <p>
         <a href="https://locker-mac.vercel.app">Site</a> ·
@@ -102,6 +115,7 @@
     <li>
       <a href="https://lil-pip.vercel.app">lil pip</a>
       <span class="app-meta">iPhone and Mac · TestFlight beta</span>
+      <img class="phone" src="assets/images/apps/lil-pip.jpg" alt="lil pip on iPhone, showing Today with a place to write, Dictate, and a quick check-in" />
       <p>A private journal that keeps your days on the device, with a small companion and no account.</p>
       <p>
         <a href="https://lil-pip.vercel.app">Site</a> ·
